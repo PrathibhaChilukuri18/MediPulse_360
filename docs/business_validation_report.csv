@@ -1,0 +1,56 @@
+table,rule,failed_records,status
+patients,Primary key uniqueness,0,PASS
+patients,Primary key missing values,0,PASS
+appointments,Primary key uniqueness,0,PASS
+appointments,Primary key missing values,0,PASS
+visits,Primary key uniqueness,0,PASS
+visits,Primary key missing values,0,PASS
+beds,Primary key uniqueness,0,PASS
+beds,Primary key missing values,0,PASS
+labs,Primary key uniqueness,0,PASS
+labs,Primary key missing values,0,PASS
+pharmacy,Primary key uniqueness,0,PASS
+pharmacy,Primary key missing values,0,PASS
+staff,Primary key uniqueness,0,PASS
+staff,Primary key missing values,0,PASS
+emergency_events,Primary key uniqueness,0,PASS
+emergency_events,Primary key missing values,0,PASS
+departments,Primary key uniqueness,0,PASS
+departments,Primary key missing values,0,PASS
+doctors,Primary key uniqueness,0,PASS
+doctors,Primary key missing values,0,PASS
+wards,Primary key uniqueness,0,PASS
+wards,Primary key missing values,0,PASS
+medicines,Primary key uniqueness,0,PASS
+medicines,Primary key missing values,0,PASS
+shifts,Primary key uniqueness,0,PASS
+shifts,Primary key missing values,0,PASS
+appointments,Foreign key: patient_id,0,PASS
+appointments,Foreign key: doctor_id,0,PASS
+appointments,Foreign key: department_id,0,PASS
+visits,Foreign key: patient_id,0,PASS
+visits,Foreign key: department_id,0,PASS
+beds,Foreign key: ward_id,0,PASS
+labs,Foreign key: visit_id,0,PASS
+pharmacy,Foreign key: medicine_id,0,PASS
+pharmacy,Foreign key: visit_id,0,PASS
+staff,Foreign key: department_id,0,PASS
+staff,Foreign key: shift_id,0,PASS
+doctors,Foreign key: department_id,0,PASS
+wards,Foreign key: department_id,0,PASS
+emergency_events,Foreign key: visit_id,0,PASS
+appointments,Completed consultation timestamps,0,PASS
+appointments,Consultation time sequence,0,PASS
+visits,Triage after arrival,0,PASS
+visits,Discharge after admission,0,PASS
+visits,Inpatient admission time required,0,PASS
+visits,Discharged patient requires discharge time,0,PASS
+visits,Active patient has no discharge time,0,PASS
+beds,Valid bed status,0,PASS
+beds,Occupied bed requires timestamp,0,PASS
+labs,Completion after order time,0,PASS
+labs,Completed test requires completion time,0,PASS
+labs,Positive SLA minutes,0,PASS
+pharmacy,Non-negative stock level,0,PASS
+pharmacy,Positive medicine quantity,0,PASS
+staff,Shift end after shift start,0,PASS

@@ -1,0 +1,14 @@
+dataset,bronze_rows,silver_rows,duplicates_removed
+appointments,15000,15000,0
+beds,300,300,0
+departments,8,8,0
+doctors,80,80,0
+emergency_events,2521,2521,0
+labs,12000,12000,0
+medicines,15,15,0
+patients,5000,5000,0
+pharmacy,15000,15000,0
+shifts,3,3,0
+staff,65000,65000,0
+visits,20000,20000,0
+wards,8,8,0

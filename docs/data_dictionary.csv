@@ -1,0 +1,100 @@
+table_name,column_name,data_type,key_type,reference_table,missing_values,unique_values,sample_value
+appointments,appointment_id,STRING,Primary Key,,0,15000,A000001
+appointments,patient_id,STRING,Foreign Key,patients,0,4748,P01704
+appointments,doctor_id,STRING,Foreign Key,doctors,0,80,DOC0046
+appointments,department_id,STRING,Foreign Key,departments,0,8,D008
+appointments,scheduled_time,TIMESTAMP,,,0,14995,2026-03-09 14:21:48
+appointments,status,STRING,,,0,3,Cancelled
+appointments,consultation_start,TIMESTAMP,,,3008,11988,2026-01-21 06:06:10
+appointments,consultation_end,TIMESTAMP,,,3008,11992,2026-01-21 06:40:10
+appointments,source_file,STRING,,,0,1,appointments.csv
+appointments,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.638163+00:00
+beds,bed_id,STRING,Primary Key,,0,300,B0001
+beds,ward_id,STRING,Foreign Key,wards,0,8,W007
+beds,bed_type,STRING,,,0,3,ICU
+beds,status,STRING,,,0,3,Available
+beds,occupied_since,TIMESTAMP,,,64,97,2026-12-02 11:12:23
+beds,released_at,TIMESTAMP,,,245,22,2026-12-07 01:12:23
+beds,snapshot_time,TIMESTAMP,,,0,1,2026-12-07 11:12:23
+beds,source_file,STRING,,,0,1,beds.csv
+beds,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.747665+00:00
+departments,department_id,STRING,Primary Key,,0,8,D001
+departments,department_name,STRING,,,0,8,Emergency
+departments,department_capacity,INTEGER,,,0,8,32
+departments,source_file,STRING,,,0,1,departments.csv
+departments,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.753740+00:00
+doctors,doctor_id,STRING,Primary Key,,0,80,DOC0001
+doctors,doctor_name,STRING,,,0,80,Aryan Maharaj
+doctors,department_id,STRING,Foreign Key,departments,0,8,D002
+doctors,specialization,STRING,,,0,8,Cardiology
+doctors,source_file,STRING,,,0,1,doctors.csv
+doctors,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.758423+00:00
+emergency_events,event_id,STRING,Primary Key,,0,2521,E000001
+emergency_events,visit_id,STRING,Foreign Key,visits,0,2521,V000007
+emergency_events,timestamp,TIMESTAMP,,,0,2521,2026-03-04 08:33:10
+emergency_events,severity,STRING,,,0,4,Low
+emergency_events,department,STRING,,,0,1,Emergency
+emergency_events,disposition,STRING,,,0,2,Admitted
+emergency_events,source_file,STRING,,,0,1,emergency_events.csv
+emergency_events,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.770083+00:00
+labs,lab_id,STRING,Primary Key,,0,12000,L000001
+labs,visit_id,STRING,Foreign Key,visits,0,9102,V002605
+labs,test_type,STRING,,,0,7,Liver Function Test
+labs,ordered_at,TIMESTAMP,,,0,9096,2026-06-03 03:58:28
+labs,completed_at,TIMESTAMP,,,3,11984,2026-06-03 04:47:28
+labs,result_status,STRING,,,0,2,Completed
+labs,sla_minutes,INTEGER,,,0,4,180
+labs,source_file,STRING,,,0,1,labs.csv
+labs,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.826773+00:00
+medicines,medicine_id,STRING,Primary Key,,0,15,M001
+medicines,medicine_name,STRING,,,0,15,Paracetamol
+medicines,reorder_level,INTEGER,,,0,15,81
+medicines,critical_medicine,BOOLEAN,,,0,2,False
+medicines,source_file,STRING,,,0,1,medicines.csv
+medicines,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.905222+00:00
+patients,patient_id,STRING,Primary Key,,0,5000,P00001
+patients,age_band,STRING,,,0,6,61-75
+patients,gender_band,STRING,,,0,3,Female
+patients,city,STRING,,,0,6,Mumbai
+patients,risk_group,STRING,,,0,3,Low
+patients,registration_date,DATE,,,0,366,2025-07-10
+patients,source_file,STRING,,,0,1,patients.csv
+patients,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.918392+00:00
+pharmacy,medicine_id,STRING,Foreign Key,medicines,0,15,M007
+pharmacy,prescription_id,STRING,Primary Key,,0,15000,RX000001
+pharmacy,visit_id,STRING,Foreign Key,visits,0,10617,V004235
+pharmacy,quantity,INTEGER,,,0,20,11
+pharmacy,issued_at,TIMESTAMP,,,0,10614,2026-05-07 00:27:47
+pharmacy,stock_level,INTEGER,,,0,501,429
+pharmacy,source_file,STRING,,,0,1,pharmacy.csv
+pharmacy,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.971665+00:00
+shifts,shift_id,STRING,Primary Key,,0,3,SH001
+shifts,shift_name,STRING,,,0,3,Morning
+shifts,start_time,TIME,,,0,3,06:00:00
+shifts,end_time,TIME,,,0,3,14:00:00
+shifts,source_file,STRING,,,0,1,shifts.csv
+shifts,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:16.077875+00:00
+staff,staff_id,STRING,Primary Key,,0,250,DOC0001
+staff,role,STRING,,,0,5,Doctor
+staff,department_id,STRING,Foreign Key,departments,0,8,D002
+staff,shift_id,STRING,Foreign Key,shifts,0,1,SH001
+staff,shift_start,TIMESTAMP,Primary Key,,0,260,2025-12-08 06:00:00
+staff,shift_end,TIMESTAMP,,,0,260,2025-12-08 14:00:00
+staff,source_file,STRING,,,0,1,staff.csv
+staff,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:16.254459+00:00
+visits,visit_id,STRING,Primary Key,,0,20000,V000001
+visits,patient_id,STRING,Foreign Key,patients,0,4913,P04361
+visits,department_id,STRING,Foreign Key,departments,0,8,D003
+visits,arrival_time,TIMESTAMP,,,0,19991,2026-04-10 20:50:27
+visits,triage_time,TIMESTAMP,,,0,19985,2026-04-10 22:18:27
+visits,admission_time,TIMESTAMP,,,12929,7069,2026-04-01 09:39:19
+visits,discharge_time,TIMESTAMP,,,80,19917,2026-04-10 22:54:27
+visits,visit_type,STRING,,,0,2,Outpatient
+visits,status,STRING,,,0,2,Discharged
+visits,source_file,STRING,,,0,1,visits.csv
+visits,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:16.746907+00:00
+wards,ward_id,STRING,Primary Key,,0,8,W001
+wards,ward_name,STRING,,,0,8,Emergency Ward
+wards,department_id,STRING,Foreign Key,departments,0,8,D001
+wards,source_file,STRING,,,0,1,wards.csv
+wards,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:16.933023+00:00

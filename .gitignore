@@ -1,0 +1,44 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated datasets
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+service_account.json
+secrets/
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# Frontend dependencies
+node_modules/
+.next/
+dist/
+build/
+
+# dbt generated files
+dbt/target/
+dbt/dbt_packages/
+
+# Operating system files
+.DS_Store
+Thumbs.db

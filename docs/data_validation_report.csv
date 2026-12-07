@@ -1,0 +1,14 @@
+Dataset,Rows,Columns,Missing Values,Duplicate Rows
+appointments.csv,15000,8,6016,0
+beds.csv,300,7,309,0
+departments.csv,8,3,0,0
+doctors.csv,80,4,0,0
+emergency_events.csv,2521,6,0,0
+labs.csv,12000,7,3,0
+medicines.csv,15,4,0,0
+patients.csv,5000,6,0,0
+pharmacy.csv,15000,6,0,0
+shifts.csv,3,4,0,0
+staff.csv,65000,6,0,0
+visits.csv,20000,9,13009,0
+wards.csv,8,3,0,0

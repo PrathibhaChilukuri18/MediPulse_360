@@ -1,0 +1,20 @@
+{
+    "bronze_records": 110,
+    "silver_records": 108,
+    "quarantined_records": 1,
+    "duplicates_removed": 1,
+    "remaining_duplicates": 0,
+    "checks": {
+        "Raw events received": true,
+        "Valid events processed": true,
+        "No duplicate event IDs in Silver": true,
+        "All four topics processed": true,
+        "No unexpected invalid events": true,
+        "Duplicate removal verified": true,
+        "Invalid event quarantine verified": true,
+        "Recovery test events processed": true,
+        "No missing valid event IDs": true,
+        "Record counts reconciled": true
+    },
+    "all_passed": true
+}

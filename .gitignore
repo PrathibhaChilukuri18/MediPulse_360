@@ -42,3 +42,7 @@ dbt/dbt_packages/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Streaming data and checkpoints
+data/streaming/
+data/checkpoints/

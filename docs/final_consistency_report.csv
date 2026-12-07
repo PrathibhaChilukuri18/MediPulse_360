@@ -1,0 +1,14 @@
+rule,failed_records,status
+Bed occupancy count mismatch,0,PASS
+Duplicate bed assignments,0,PASS
+Missing occupied bed assignments,0,PASS
+Invalid active visit assignments,0,PASS
+Active inpatients without beds,0,PASS
+Incorrect bed department,0,PASS
+Incorrect bed patient assignment,0,PASS
+Overlapping doctor appointments,0,PASS
+Appointments outside doctor shifts,0,PASS
+Incorrect opening stock,0,PASS
+Incorrect closing stock,0,PASS
+Negative pharmacy stock,0,PASS
+Negative replenishment quantity,0,PASS

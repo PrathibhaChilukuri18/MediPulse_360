@@ -3,21 +3,37 @@ appointments,appointment_id,STRING,Primary Key,,0,15000,A000001
 appointments,patient_id,STRING,Foreign Key,patients,0,4748,P01704
 appointments,doctor_id,STRING,Foreign Key,doctors,0,80,DOC0046
 appointments,department_id,STRING,Foreign Key,departments,0,8,D008
-appointments,scheduled_time,TIMESTAMP,,,0,14995,2026-03-09 14:21:48
+appointments,scheduled_time,TIMESTAMP,,,0,5587,2026-03-09 14:21:48
 appointments,status,STRING,,,0,3,Cancelled
-appointments,consultation_start,TIMESTAMP,,,3008,11988,2026-01-21 06:06:10
-appointments,consultation_end,TIMESTAMP,,,3008,11992,2026-01-21 06:40:10
+appointments,consultation_start,TIMESTAMP,,,3008,2580,2026-02-13 12:45:00
+appointments,consultation_end,TIMESTAMP,,,3008,11312,2026-02-13 12:56:00
 appointments,source_file,STRING,,,0,1,appointments.csv
-appointments,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.638163+00:00
+appointments,processed_at,TIMESTAMP,,,0,1,2026-12-07 06:45:07.480194+00:00
+bed_occupancy_history,date,STRING,,,0,365,2025-12-07
+bed_occupancy_history,department_id,STRING,Foreign Key,departments,0,8,D001
+bed_occupancy_history,department_name,STRING,,,0,8,Emergency
+bed_occupancy_history,total_beds,INTEGER,,,0,7,34
+bed_occupancy_history,bed_demand,INTEGER,,,0,21,3
+bed_occupancy_history,estimated_occupied_beds,INTEGER,,,0,21,3
+bed_occupancy_history,estimated_available_beds,INTEGER,,,0,35,31
+bed_occupancy_history,excess_demand,INTEGER,,,0,1,0
+bed_occupancy_history,estimated_occupancy_rate,FLOAT,,,0,110,8.82
+bed_occupancy_history,admissions,INTEGER,,,0,11,3
+bed_occupancy_history,discharges,INTEGER,,,0,10,0
+bed_occupancy_history,source_file,STRING,,,0,1,visits.csv;beds.csv;wards.csv;departments.csv
+bed_occupancy_history,processed_at,TIMESTAMP,,,0,2920,2026-12-07 06:35:19.507136+00:00
 beds,bed_id,STRING,Primary Key,,0,300,B0001
 beds,ward_id,STRING,Foreign Key,wards,0,8,W007
 beds,bed_type,STRING,,,0,3,ICU
-beds,status,STRING,,,0,3,Available
-beds,occupied_since,TIMESTAMP,,,64,97,2026-12-02 11:12:23
-beds,released_at,TIMESTAMP,,,245,22,2026-12-07 01:12:23
+beds,status,STRING,,,0,3,Occupied
+beds,occupied_since,TIMESTAMP,,,220,80,2026-12-06 05:05:25
+beds,released_at,TIMESTAMP,,,300,0,
 beds,snapshot_time,TIMESTAMP,,,0,1,2026-12-07 11:12:23
 beds,source_file,STRING,,,0,1,beds.csv
-beds,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.747665+00:00
+beds,processed_at,TIMESTAMP,,,0,1,2026-12-07 06:45:07.480194+00:00
+beds,department_id,STRING,Foreign Key,departments,0,8,D007
+beds,visit_id,STRING,Foreign Key,visits,220,80,V000043
+beds,patient_id,STRING,Foreign Key,patients,220,79,P04295
 departments,department_id,STRING,Primary Key,,0,8,D001
 departments,department_name,STRING,,,0,8,Emergency
 departments,department_capacity,INTEGER,,,0,8,32
@@ -60,14 +76,16 @@ patients,risk_group,STRING,,,0,3,Low
 patients,registration_date,DATE,,,0,366,2025-07-10
 patients,source_file,STRING,,,0,1,patients.csv
 patients,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.918392+00:00
-pharmacy,medicine_id,STRING,Foreign Key,medicines,0,15,M007
-pharmacy,prescription_id,STRING,Primary Key,,0,15000,RX000001
-pharmacy,visit_id,STRING,Foreign Key,visits,0,10617,V004235
-pharmacy,quantity,INTEGER,,,0,20,11
-pharmacy,issued_at,TIMESTAMP,,,0,10614,2026-05-07 00:27:47
-pharmacy,stock_level,INTEGER,,,0,501,429
+pharmacy,medicine_id,STRING,Foreign Key,medicines,0,15,M001
+pharmacy,prescription_id,STRING,Primary Key,,0,15000,RX006531
+pharmacy,visit_id,STRING,Foreign Key,visits,0,10617,V004507
+pharmacy,quantity,INTEGER,,,0,20,9
+pharmacy,issued_at,TIMESTAMP,,,0,10614,2025-12-08 00:34:02
+pharmacy,stock_level,INTEGER,,,0,467,491
 pharmacy,source_file,STRING,,,0,1,pharmacy.csv
-pharmacy,processed_at,TIMESTAMP,,,0,1,2026-12-07 05:47:15.971665+00:00
+pharmacy,processed_at,TIMESTAMP,,,0,1,2026-12-07 06:45:07.480194+00:00
+pharmacy,opening_stock,INTEGER,,,0,468,500
+pharmacy,replenishment_quantity,INTEGER,,,0,200,0
 shifts,shift_id,STRING,Primary Key,,0,3,SH001
 shifts,shift_name,STRING,,,0,3,Morning
 shifts,start_time,TIME,,,0,3,06:00:00

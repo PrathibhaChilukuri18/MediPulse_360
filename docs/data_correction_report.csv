@@ -1,0 +1,4 @@
+dataset,correction,records_processed
+beds,Assign beds to active inpatients,300
+appointments,Schedule consultations within doctor shifts,11992
+pharmacy,Reconstruct stock with replenishments,15000

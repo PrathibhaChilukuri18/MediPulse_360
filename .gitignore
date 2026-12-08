@@ -54,3 +54,10 @@ data/alerts/
 # Notification credentials
 .env
 .env.*
+# Authentication and sensitive files
+/data/auth/
+/data/alerts/
+.env
+.env.*
+*.key
+*.bak

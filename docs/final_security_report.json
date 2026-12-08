@@ -1,0 +1,61 @@
+{
+    "total_checks": 9,
+    "passed": 9,
+    "failed": 0,
+    "checks": [
+        {
+            "test": "Expired token rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unknown user rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Incorrect role claim rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Inactive account rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Restored account accepted",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated POST rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthorized doctor POST rejected",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "Unknown alert handled correctly",
+            "expected": 404,
+            "actual": 404,
+            "passed": true
+        },
+        {
+            "test": "Invalid request body rejected",
+            "expected": 422,
+            "actual": 422,
+            "passed": true
+        }
+    ]
+}

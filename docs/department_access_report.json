@@ -1,0 +1,103 @@
+{
+    "total_checks": 15,
+    "passed": 15,
+    "failed": 0,
+    "checks": [
+        {
+            "username": "admin",
+            "endpoint": "/pharmacy/risk",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "admin",
+            "endpoint": "/laboratory/performance",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "admin",
+            "endpoint": "/alerts/my-department",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "pharmacy",
+            "endpoint": "/pharmacy/risk",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "pharmacy",
+            "endpoint": "/laboratory/performance",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "username": "pharmacy",
+            "endpoint": "/alerts/my-department",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "laboratory",
+            "endpoint": "/laboratory/performance",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "laboratory",
+            "endpoint": "/pharmacy/risk",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "username": "laboratory",
+            "endpoint": "/alerts/my-department",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "operations",
+            "endpoint": "/alerts/my-department",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "username": "doctor",
+            "endpoint": "/alerts/my-department",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "username": "analyst",
+            "endpoint": "/alerts/my-department",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "pharmacy alert isolation",
+            "passed": true
+        },
+        {
+            "test": "laboratory alert isolation",
+            "passed": true
+        },
+        {
+            "test": "operations alert isolation",
+            "passed": true
+        }
+    ]
+}

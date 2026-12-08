@@ -1,0 +1,200 @@
+{
+    "total_checks": 32,
+    "passed": 32,
+    "failed": 0,
+    "all_passed": true,
+    "checks": [
+        {
+            "test": "Unauthenticated /dashboard",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /patient/P00001",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /departments",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /beds/live",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /forecasts",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /alerts",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /events/live",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /risk",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Unauthenticated /data-quality",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Invalid token rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "Incorrect password rejected",
+            "expected": 401,
+            "actual": 401,
+            "passed": true
+        },
+        {
+            "test": "admin authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "doctor authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "operations authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "pharmacy authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "laboratory authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "analyst authentication",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "admin access to /dashboard",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "admin access to /alerts",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "doctor access to /patient/P00001",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "doctor access to /data-quality",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "doctor access to /alerts",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "operations access to /beds/live",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "operations access to /events/live",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "operations access to /patient/P00001",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "pharmacy access to /patient/P00001",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "pharmacy access to /dashboard",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "laboratory access to /departments",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "laboratory access to /patient/P00001",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        },
+        {
+            "test": "analyst access to /data-quality",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "analyst access to /forecasts",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+        },
+        {
+            "test": "analyst access to /patient/P00001",
+            "expected": 403,
+            "actual": 403,
+            "passed": true
+        }
+    ]
+}

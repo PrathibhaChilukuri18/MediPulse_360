@@ -1,0 +1,20 @@
+{
+    "email": {
+        "enabled": false,
+        "smtp_host": "smtp.gmail.com",
+        "smtp_port": 587,
+        "use_tls": true,
+        "sender_env": "MEDIPULSE_EMAIL",
+        "password_env": "MEDIPULSE_EMAIL_PASSWORD",
+        "recipient_env": "MEDIPULSE_ALERT_RECIPIENT"
+    },
+    "webhook": {
+        "enabled": false,
+        "url_env": "MEDIPULSE_WEBHOOK_URL",
+        "timeout_seconds": 15
+    },
+    "delivery": {
+        "max_attempts": 3,
+        "retry_delay_seconds": 5
+    }
+}

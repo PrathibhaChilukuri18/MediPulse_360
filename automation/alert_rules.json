@@ -1,0 +1,39 @@
+{
+    "bed_occupancy": {
+        "enabled": true,
+        "warning_threshold": 85,
+        "critical_threshold": 95,
+        "cooldown_minutes": 60,
+        "recipient_role": "Bed Manager"
+    },
+    "emergency_queue": {
+        "enabled": true,
+        "waiting_threshold_minutes": 30,
+        "warning_queue_size": 10,
+        "critical_queue_size": 20,
+        "cooldown_minutes": 15,
+        "recipient_role": "Emergency Manager"
+    },
+    "critical_medicine": {
+        "enabled": true,
+        "use_medicine_reorder_level": true,
+        "critical_stock_level": 0,
+        "cooldown_minutes": 60,
+        "recipient_role": "Pharmacy Manager"
+    },
+    "laboratory_sla": {
+        "enabled": true,
+        "use_test_specific_sla": true,
+        "critical_sla_multiplier": 2,
+        "cooldown_minutes": 30,
+        "recipient_role": "Laboratory Manager"
+    },
+    "department_overload": {
+        "enabled": true,
+        "warning_threshold": 75,
+        "critical_threshold": 90,
+        "forecast_days": 7,
+        "cooldown_minutes": 120,
+        "recipient_role": "Hospital Administrator"
+    }
+}

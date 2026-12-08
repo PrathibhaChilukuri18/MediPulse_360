@@ -1,0 +1,19 @@
+{
+    "test_alert_id": "TEST-ee5a58e2-9b4f-4af9-8f85-604f6ce36024",
+    "total_checks": 10,
+    "passed": 10,
+    "failed": 0,
+    "checks": {
+        "Initial status is Open": true,
+        "Invalid resolution rejected": true,
+        "Acknowledgement successful": true,
+        "Acknowledgement timestamp recorded": true,
+        "Acknowledged user recorded": true,
+        "Duplicate acknowledgement rejected": true,
+        "Resolution successful": true,
+        "Resolution timestamp recorded": true,
+        "Complete audit history": true,
+        "Original alerts preserved": true
+    },
+    "all_passed": true
+}

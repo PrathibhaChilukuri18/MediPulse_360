@@ -48,3 +48,9 @@ data/streaming/
 data/checkpoints/
 
 ml_models/saved_models/
+# Alert database
+data/alerts/
+
+# Notification credentials
+.env
+.env.*

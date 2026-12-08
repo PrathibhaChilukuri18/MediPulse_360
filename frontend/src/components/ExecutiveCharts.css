@@ -1,0 +1,228 @@
+/* Executive analytics section */
+
+.executive-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.executive-chart-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #F0FDFA;
+  color: #0F766E;
+}
+
+/* Forecast chart */
+
+.executive-chart-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.executive-legend-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #0D9488;
+}
+
+/* Bed capacity donut */
+
+.executive-donut {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  min-width: 0;
+}
+
+.executive-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.executive-donut-center strong {
+  color: var(--navy);
+  font-size: 36px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.executive-donut-center span {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Bed distribution legend */
+
+.executive-bed-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.executive-legend-row {
+  display: grid;
+  grid-template-columns: 10px 1fr 45px 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: #F8FAFC;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.executive-legend-row strong {
+  color: var(--navy);
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.executive-legend-percent {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Operational risk summary */
+
+.executive-risk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.executive-risk-item {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #F8FAFC;
+}
+
+.executive-risk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.executive-risk-top h4 {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.executive-risk-top strong {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.executive-risk-item p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.executive-progress-track {
+  width: 100%;
+  height: 9px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #E2E8F0;
+}
+
+.executive-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+/* Chart interaction */
+
+.executive-analytics .recharts-wrapper {
+  outline: none;
+}
+
+.executive-analytics .recharts-tooltip-wrapper {
+  z-index: 10;
+}
+
+/* Loading and error states */
+
+.executive-analytics .loading-state,
+.executive-analytics .error-state,
+.executive-analytics .empty-state {
+  min-height: 300px;
+}
+
+/* Responsive design */
+
+@media (max-width: 1200px) {
+  .executive-risk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .executive-risk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .executive-risk-item {
+    padding: 16px;
+  }
+
+  .executive-donut {
+    height: 210px;
+  }
+}
+
+@media (max-width: 480px) {
+  .executive-donut-center strong {
+    font-size: 30px;
+  }
+
+  .executive-legend-row {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .executive-risk-top strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .executive-progress-fill {
+    transition: none;
+  }
+}

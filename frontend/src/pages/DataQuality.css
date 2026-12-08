@@ -1,0 +1,577 @@
+/* =========================================
+   MEDIPULSE 360 - DATA QUALITY DASHBOARD
+   ========================================= */
+
+.dq-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.dq-banner-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #CCFBF1;
+  color: #0F766E;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.dq-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dq-banner-content h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 4px;
+}
+
+.dq-banner-content p {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0;
+}
+
+/* INFORMATION BANNERS */
+
+.dq-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  margin: 24px 0;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  border-left: 4px solid #2563EB;
+  border-radius: 8px;
+  color: #1E40AF;
+}
+
+.dq-information > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dq-information strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.dq-information p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* CHART GRID */
+
+.dq-chart-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dq-chart-grid > * {
+  min-width: 0;
+}
+
+/* VALIDATION PERFORMANCE */
+
+.dq-validation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 18px 0 10px;
+}
+
+.dq-validation-item {
+  padding: 4px 0;
+}
+
+.dq-validation-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dq-validation-label strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.dq-validation-label span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0F766E;
+}
+
+.dq-progress-track {
+  display: flex;
+  height: 10px;
+  width: 100%;
+  background: #E2E8F0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.dq-progress-pass {
+  height: 100%;
+  background: #0D9488;
+  transition: width 0.4s ease;
+}
+
+.dq-progress-fail {
+  height: 100%;
+  background: #DC2626;
+  transition: width 0.4s ease;
+}
+
+.dq-validation-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748B;
+}
+
+/* REPORT AVAILABILITY DONUT */
+
+.dq-donut {
+  position: relative;
+  height: 245px;
+  width: 100%;
+  min-width: 0;
+  margin: 12px 0;
+}
+
+.dq-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.dq-donut-center strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 750;
+  color: #0F172A;
+}
+
+.dq-donut-center span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #64748B;
+  white-space: nowrap;
+}
+
+.dq-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dq-chart-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border-radius: 7px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.dq-chart-legend strong {
+  margin-left: auto;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.dq-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* GENERAL SECTIONS */
+
+.dq-section {
+  padding: 24px;
+  margin-bottom: 24px;
+  min-width: 0;
+}
+
+.dq-section .chart-card-header {
+  margin-bottom: 22px;
+}
+
+/* PIPELINE QUALITY */
+
+.dq-pipeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dq-pipeline-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  background: #F8FAFC;
+}
+
+.dq-pipeline-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #CCFBF1;
+  color: #0F766E;
+  flex-shrink: 0;
+}
+
+.dq-pipeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dq-pipeline-content h3 {
+  font-size: 14px;
+  font-weight: 650;
+  color: #0F172A;
+  margin: 0 0 4px;
+}
+
+.dq-pipeline-content p {
+  font-size: 12px;
+  color: #64748B;
+  margin: 0;
+}
+
+/* REPORT TABLES */
+
+.dq-table {
+  width: 100%;
+  max-width: 100%;
+  max-height: 440px;
+  overflow: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+}
+
+.dq-table .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.dq-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 16px;
+  white-space: nowrap;
+}
+
+.dq-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #E2E8F0;
+  color: #334155;
+  vertical-align: middle;
+  min-width: 85px;
+  max-width: 420px;
+  overflow-wrap: anywhere;
+}
+
+.dq-table tbody tr:hover {
+  background: #F0FDFA;
+}
+
+.dq-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dq-table td strong {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.dq-table .btn {
+  font-size: 11px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+/* REPORT EXPLORER */
+
+#dq-report-explorer {
+  scroll-margin-top: 95px;
+}
+
+.dq-section .filter-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.dq-section .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 180px;
+}
+
+.dq-section .filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.dq-section .filter-group select,
+.dq-section .filter-group input {
+  min-height: 42px;
+  width: 100%;
+}
+
+.dq-report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dq-report-heading h3 {
+  font-size: 15px;
+  font-weight: 650;
+  color: #0F172A;
+  margin: 0 0 5px;
+}
+
+.dq-report-heading p {
+  font-size: 11px;
+  color: #64748B;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* VALIDATION COUNTS */
+
+.dq-report-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dq-report-counts > div {
+  padding: 18px;
+  border-radius: 9px;
+  border: 1px solid #E2E8F0;
+}
+
+.dq-report-counts span {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #64748B;
+}
+
+.dq-report-counts strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.dq-count-success {
+  background: #F0FDF4;
+  color: #15803D;
+}
+
+.dq-count-failed {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.dq-count-total {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+/* DATA DICTIONARY */
+
+.dq-dictionary-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.dq-dictionary-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  border-radius: 10px;
+  color: #0F766E;
+}
+
+.dq-dictionary-summary svg {
+  flex-shrink: 0;
+}
+
+.dq-dictionary-summary span {
+  display: block;
+  font-size: 12px;
+  color: #64748B;
+  margin-bottom: 5px;
+}
+
+.dq-dictionary-summary strong {
+  display: block;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.dq-record-count {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+/* SOURCE FOOTER */
+
+.dq-source-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 0 20px;
+  color: #64748B;
+  font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .dq-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dq-banner {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .dq-banner-content {
+    flex-basis: 65%;
+  }
+
+  .dq-section {
+    padding: 16px;
+  }
+
+  .dq-pipeline-item {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .dq-pipeline-content {
+    flex-basis: 65%;
+  }
+
+  .dq-section .filter-group {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .dq-report-counts {
+    gap: 8px;
+  }
+
+  .dq-report-counts > div {
+    padding: 12px;
+  }
+
+  .dq-report-counts strong {
+    font-size: 23px;
+  }
+
+  .dq-dictionary-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .dq-donut {
+    height: 220px;
+  }
+
+  .dq-source-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .dq-report-counts {
+    grid-template-columns: 1fr;
+  }
+
+  .dq-information {
+    padding: 14px;
+  }
+
+  .dq-donut-center strong {
+    font-size: 28px;
+  }
+
+  .dq-validation-label {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

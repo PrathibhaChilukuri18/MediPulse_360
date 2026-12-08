@@ -1,0 +1,13 @@
+{
+    "model": "Random Forest Regressor",
+    "training_records": 2240,
+    "testing_records": 568,
+    "mae": 1.6671,
+    "rmse": 2.1214,
+    "r2": 0.4867,
+    "baseline_mae": 1.6021,
+    "forecast_records": 56,
+    "forecast_days": 7,
+    "departments": 8,
+    "evaluation_type": "One-step chronological holdout"
+}

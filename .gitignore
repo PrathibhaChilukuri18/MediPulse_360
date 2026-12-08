@@ -46,3 +46,5 @@ Thumbs.db
 # Streaming data and checkpoints
 data/streaming/
 data/checkpoints/
+
+ml_models/saved_models/

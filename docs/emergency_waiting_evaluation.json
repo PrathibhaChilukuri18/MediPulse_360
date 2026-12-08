@@ -1,0 +1,13 @@
+{
+    "model": "Random Forest Classifier",
+    "training_records": 285,
+    "testing_records": 72,
+    "accuracy": 0.9305555555555556,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "baseline_accuracy": 0.9305555555555556,
+    "average_precision": 0.14255405956752348,
+    "waiting_spike_threshold_minutes": 60,
+    "evaluation_type": "Chronological holdout"
+}

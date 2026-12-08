@@ -1,0 +1,22 @@
+{
+    "model": "Isolation Forest",
+    "training_records": 4200,
+    "testing_records": 1050,
+    "test_anomalies": 38,
+    "contamination_assumption": 0.05,
+    "injected_anomalies": 30,
+    "detected_injected_anomalies": 30,
+    "stress_detection_rate_percentage": 100.0,
+    "validation_checks": {
+        "training_records_available": true,
+        "testing_records_available": true,
+        "chronological_split": true,
+        "all_15_medicines": true,
+        "no_missing_features": true,
+        "no_negative_demand": true,
+        "latest_15_medicines": true,
+        "stress_test_30_records": true
+    },
+    "all_checks_passed": true,
+    "limitation": "No labelled real anomalies are available. Artificial spike detection does not establish real-world model accuracy."
+}

@@ -1,0 +1,31 @@
+{
+    "method": "ML forecast-based capacity risk assessment",
+    "historical_records": 2920,
+    "historical_high_occupancy_records": 0,
+    "forecast_records": 56,
+    "stress_scenario_records": 280,
+    "forecast_risk_distribution": {
+        "Normal": 56
+    },
+    "stress_risk_distribution": {
+        "Normal": 154,
+        "Overloaded": 54,
+        "Moderate": 29,
+        "High": 28,
+        "Critical": 15
+    },
+    "validation_checks": {
+        "forecast_records_56": true,
+        "eight_departments": true,
+        "seven_forecast_days": true,
+        "positive_capacity": true,
+        "normal_boundary": true,
+        "moderate_boundary": true,
+        "high_boundary": true,
+        "critical_boundary": true,
+        "overload_boundary": true,
+        "stress_records_280": true
+    },
+    "all_checks_passed": true,
+    "limitation": "No historical high occupancy events. Risk thresholds are demonstration assumptions. Stress scenarios are hypothetical and do not establish predictive accuracy."
+}

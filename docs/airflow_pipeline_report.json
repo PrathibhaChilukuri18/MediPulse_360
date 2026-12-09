@@ -1,0 +1,269 @@
+{
+    "dag_id": "medipulse_daily_pipeline",
+    "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+    "schedule": "0 2 * * *",
+    "total_tasks": 13,
+    "successful_tasks": 13,
+    "failed_tasks": 0,
+    "retry_events": 4,
+    "task_results": [
+        {
+            "timestamp": "2026-12-09T06:32:29.986372+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "validate_bronze",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:32:36.293629+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "prepare_silver",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:32:46.694688+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "validate_silver",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:33:10.667849+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "upload_warehouse",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:51:46.939834+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 7,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:51:52.668246+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "prepare_ml_data",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:02.147442+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "forecast_bed_demand",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:08.947574+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "predict_emergency_waiting",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:15.558733+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "improve_emergency_model",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:20.860090+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "predict_department_overload",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:28.983796+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "detect_pharmacy_anomalies",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:35.118010+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "evaluate_automated_alerts",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:40.123859+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "process_notifications",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        }
+    ],
+    "execution_history": [
+        {
+            "timestamp": "2026-12-09T06:32:29.986372+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "validate_bronze",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:32:36.293629+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "prepare_silver",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:32:46.694688+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "validate_silver",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:33:10.667849+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "upload_warehouse",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:33:22.679615+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "RETRY"
+        },
+        {
+            "timestamp": "2026-12-09T06:34:30.741355+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 2,
+            "status": "RETRY"
+        },
+        {
+            "timestamp": "2026-12-09T06:35:36.178619+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 3,
+            "status": "FAILED"
+        },
+        {
+            "timestamp": "2026-12-09T06:43:02.898981+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 4,
+            "status": "RETRY"
+        },
+        {
+            "timestamp": "2026-12-09T06:44:09.458542+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 5,
+            "status": "RETRY"
+        },
+        {
+            "timestamp": "2026-12-09T06:45:16.805189+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 6,
+            "status": "FAILED"
+        },
+        {
+            "timestamp": "2026-12-09T06:51:46.939834+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "build_dbt_models",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 7,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:51:52.668246+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "prepare_ml_data",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:02.147442+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "forecast_bed_demand",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:08.947574+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "predict_emergency_waiting",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:15.558733+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "improve_emergency_model",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:20.860090+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "predict_department_overload",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:28.983796+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "detect_pharmacy_anomalies",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:35.118010+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "evaluate_automated_alerts",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        },
+        {
+            "timestamp": "2026-12-09T06:52:40.123859+00:00",
+            "dag_id": "medipulse_daily_pipeline",
+            "task_id": "process_notifications",
+            "run_id": "manual__2026-12-09T06:32:21.343004+00:00",
+            "attempt": 1,
+            "status": "SUCCESS"
+        }
+    ]
+}

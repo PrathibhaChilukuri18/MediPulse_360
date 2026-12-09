@@ -1,0 +1,26 @@
+services:
+  airflow:
+    image: medipulse-airflow:2.10.5
+    container_name: medipulse-airflow
+
+    command: standalone
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      AIRFLOW_HOME: /opt/airflow/runtime
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /project/orchestration/dags
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "True"
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/adc.json
+      GOOGLE_CLOUD_PROJECT: medipulse-360
+      PYTHONWARNINGS: ignore::FutureWarning
+
+    volumes:
+      - ../:/project
+      - ./runtime:/opt/airflow/runtime
+      - "${GOOGLE_ADC_PATH}:/secrets/adc.json:ro"
+
+    restart: unless-stopped

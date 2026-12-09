@@ -1,3 +1,4 @@
+import { Clock3 as OperationalClock, AlertTriangle as OperationalWarning, UsersRound as OperationalQueue } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 
 import {
@@ -23,8 +24,11 @@ export default function LivePatientFlow() {
   const [department, setDepartment] = useState("All");
   const [search, setSearch] = useState("");
 
-  const fetchEvents = useCallback(async () => {
-    setLoading(true);
+    const fetchEvents = useCallback(async (silent = false) => {
+    if (silent !== true) {
+      setLoading(true);
+    }
+
     setError("");
 
     try {
@@ -44,11 +48,47 @@ export default function LivePatientFlow() {
   }, []);
 
   useEffect(() => {
-    fetchEvents();
+    let active = true;
+    let timer;
+
+    async function refreshEvents() {
+      await fetchEvents(true);
+
+      if (active) {
+        timer = setTimeout(refreshEvents, 10000);
+      }
+    }
+
+    refreshEvents();
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [fetchEvents]);
 
   const events = data?.events || [];
   const summary = data?.summary || {};
+
+  const operational = data?.operational || {};
+
+  const emergency = operational.emergency_summary || {};
+
+  const bedSummary = operational.bed_summary || {};
+
+  const latestEventTime = Date.parse(
+    operational.latest_event_at || ""
+  );
+
+  const exportTime = Date.parse(
+    data?.exported_at || ""
+  );
+
+  const operationalFresh =
+    Number.isFinite(latestEventTime) &&
+    Number.isFinite(exportTime) &&
+    Date.now() - latestEventTime <= 120000 &&
+    Date.now() - exportTime <= 120000;
 
   const eventLabels = {
     emergency_arrival: "Emergency Arrival",
@@ -203,9 +243,17 @@ export default function LivePatientFlow() {
               </div>
             </div>
 
-            <span className="status-badge status-neutral">
-              Streaming snapshot
-            </span>
+            <span
+  className={`status-badge ${
+    data.live_stream_connected && !error
+      ? "status-success"
+      : "status-warning"
+  }`}
+>
+  {data.live_stream_connected && !error
+    ? "Live updates active"
+    : "Streaming data unavailable or stale"}
+</span>
 
           </section>
 
@@ -244,7 +292,93 @@ export default function LivePatientFlow() {
             />
 
           </div>
-	<PatientFlowCharts summary={summary} />
+	
+      {operational.status === "success" && (
+
+        <section className="page-container">
+
+          <div className="chart-card-header">
+
+            <div>
+
+              <h2 className="card-title">
+                Live Operational Status
+              </h2>
+
+              <p style={{
+                color: "var(--text-secondary)",
+                fontSize: "13px",
+                marginTop: "5px"
+              }}>
+                Emergency queue and current hospital capacity
+              </p>
+
+            </div>
+
+            <span style={{
+              color: operationalFresh
+                ? "#16A34A"
+                : "#D97706",
+              fontSize: "12px",
+              fontWeight: 600
+            }}>
+              {operationalFresh
+                ? "Live updates active"
+                : "Last known streaming snapshot"}
+            </span>
+
+          </div>
+
+          <div className="kpi-grid">
+
+            <KpiCard
+              title="Waiting Patients"
+              value={emergency.waiting_patients ?? "-"}
+              description="Current simulated admission queue"
+              icon={OperationalQueue}
+              tone="amber"
+            />
+
+            <KpiCard
+              title="Overdue Patients"
+              value={emergency.overdue_patients ?? "-"}
+              description="Waiting longer than 30 minutes"
+              icon={OperationalWarning}
+              tone="amber"
+            />
+
+            <KpiCard
+              title="Average Waiting"
+              value={
+                emergency.average_waiting_minutes != null
+                  ? `${emergency.average_waiting_minutes} min`
+                  : "-"
+              }
+              description="Current emergency queue"
+              icon={OperationalClock}
+              tone="blue"
+            />
+
+            <KpiCard
+              title="Live Bed Occupancy"
+              value={
+                bedSummary.occupancy_rate != null
+                  ? `${bedSummary.occupancy_rate}%`
+                  : "-"
+              }
+              description="Occupied proportion of hospital beds"
+              icon={BedDouble}
+              tone="teal"
+            />
+
+          </div>
+
+        </section>
+
+      )}
+
+      <PatientFlowCharts summary={summary} />
+
 
           <section className="card">
 
@@ -431,7 +565,7 @@ export default function LivePatientFlow() {
             </span>
 
             <span>
-              Snapshot exported:{" "}
+              Last stream update:{" "}
               {formatDate(data.exported_at)}
             </span>
 

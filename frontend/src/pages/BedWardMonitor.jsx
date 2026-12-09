@@ -38,7 +38,26 @@ export default function BedWardMonitor() {
   }, []);
 
   useEffect(() => {
-    fetchBeds();
+
+    let active = true;
+    let timer;
+
+    const refresh = async () => {
+
+      await fetchBeds();
+
+      if (active) {
+        timer = setTimeout(refresh, 10000);
+      }
+    };
+
+    refresh();
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+
   }, [fetchBeds]);
 
   const summary = data?.summary || {};
@@ -216,7 +235,7 @@ export default function BedWardMonitor() {
             <KpiCard
               title="Occupied Beds"
               value={formatNumber(summary.occupied_beds)}
-              description="Currently assigned beds in snapshot"
+              description="Currently assigned hospital beds"
               icon={UsersRound}
               tone="teal"
             />
@@ -224,7 +243,7 @@ export default function BedWardMonitor() {
             <KpiCard
               title="Available Beds"
               value={formatNumber(summary.available_beds)}
-              description="Available beds in snapshot"
+              description="Beds available for admission"
               icon={Bed}
               tone="teal"
             />
@@ -576,14 +595,26 @@ export default function BedWardMonitor() {
           >
 
             <span>
-              Source: BigQuery Bed Inventory · Snapshot mode
+              Source: {data.source || "BigQuery Bed Inventory"}
+              {" | "}
+              <strong style={{
+                color: data.live_stream_connected
+                  ? "#16A34A"
+                  : "#D97706"
+              }}>
+                {data.live_stream_connected
+                  ? "Live updates active"
+                  : data.data_mode === "streaming_snapshot"
+                    ? "Last known streaming snapshot"
+                    : "Historical snapshot"}
+              </strong>
             </span>
 
             <span>
-              Retrieved:{" "}
-              {data.retrieved_at
+              Snapshot updated:{" "}
+              {(data.exported_at || data.retrieved_at)
                 ? new Date(
-                    data.retrieved_at
+                    (data.exported_at || data.retrieved_at)
                   ).toLocaleString("en-IN")
                 : "Not available"}
             </span>

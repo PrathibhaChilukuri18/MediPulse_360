@@ -397,7 +397,130 @@ def get_live_beds():
             ORDER BY b.department_id, b.bed_id
         """
 
-        beds = execute_query(query)
+        import csv
+
+        beds = None
+        data_mode = "snapshot"
+        live_stream_connected = False
+        operational_snapshot_source = "BigQuery Silver Layer"
+        exported_at = None
+        latest_event_at = None
+
+        try:
+
+            if LIVE_EVENTS_FILE.exists():
+
+                with open(LIVE_EVENTS_FILE, encoding="utf-8") as file:
+                    snapshot = json.load(file)
+
+                operational = snapshot.get("operational", {})
+
+                if operational.get("status") == "success":
+
+                    silver_dir = LIVE_EVENTS_FILE.parents[2] / "silver"
+
+                    with open(
+                        silver_dir / "wards.csv",
+                        encoding="utf-8-sig",
+                        newline=""
+                    ) as file:
+
+                        ward_names = {
+                            row["ward_id"]: row["ward_name"]
+                            for row in csv.DictReader(file)
+                        }
+
+                    with open(
+                        silver_dir / "departments.csv",
+                        encoding="utf-8-sig",
+                        newline=""
+                    ) as file:
+
+                        department_names = {
+                            row["department_id"]: row["department_name"]
+                            for row in csv.DictReader(file)
+                        }
+
+                    live_beds = []
+
+                    for item in operational["beds"]:
+
+                        bed = {
+                            key: item.get(key)
+                            for key in [
+                                "bed_id",
+                                "ward_id",
+                                "department_id",
+                                "bed_type",
+                                "status",
+                                "visit_id",
+                                "patient_id",
+                                "occupied_since",
+                                "released_at"
+                            ]
+                        }
+
+                        bed["ward_name"] = ward_names.get(
+                            bed["ward_id"], bed["ward_id"]
+                        )
+
+                        bed["department_name"] = department_names.get(
+                            bed["department_id"], bed["department_id"]
+                        )
+
+                        bed["snapshot_time"] = operational["updated_at"]
+
+                        live_beds.append(bed)
+
+                    expected_total = operational["bed_summary"]["total_beds"]
+
+                    if live_beds and len(live_beds) == expected_total:
+
+                        exported_at = snapshot["exported_at"]
+                        latest_event_at = operational.get("latest_event_at")
+
+                        now = datetime.now(timezone.utc)
+
+                        export_age = (
+                            now - datetime.fromisoformat(
+                                exported_at.replace("Z", "+00:00")
+                            )
+                        ).total_seconds()
+
+                        event_age = (
+                            (
+                                now - datetime.fromisoformat(
+                                    latest_event_at.replace("Z", "+00:00")
+                                )
+                            ).total_seconds()
+                            if latest_event_at else float("inf")
+                        )
+
+                        live_stream_connected = (
+                            0 <= export_age <= 120
+                            and 0 <= event_age <= 120
+                        )
+
+                        beds = sorted(
+                            live_beds,
+                            key=lambda bed: (
+                                bed["department_id"],
+                                bed["bed_id"]
+                            )
+                        )
+
+                        data_mode = "streaming_snapshot"
+                        operational_snapshot_source = "Kafka and PySpark Silver Stream"
+
+        except (OSError, ValueError, KeyError, TypeError):
+
+            logger.warning(
+                "Operational snapshot unavailable; using BigQuery fallback",
+                exc_info=True
+            )
+
+        if beds is None:
+            beds = execute_query(query)
 
         total = len(beds)
 
@@ -459,8 +582,8 @@ def get_live_beds():
 
         return {
             "status": "success",
-            "data_mode": "snapshot",
-            "live_stream_connected": False,
+            "data_mode": data_mode,
+            "live_stream_connected": live_stream_connected,
             "summary": {
                 "total_beds": total,
                 "occupied_beds": occupied,
@@ -473,7 +596,9 @@ def get_live_beds():
             },
             "wards": list(wards.values()),
             "beds": beds,
-            "source": "BigQuery Silver Layer",
+            "source": operational_snapshot_source,
+            "exported_at": exported_at,
+            "latest_event_at": latest_event_at,
             "retrieved_at": datetime.now(
                 timezone.utc
             ).isoformat()
@@ -895,7 +1020,18 @@ LIVE_EVENTS_FILE = (
 )
 
 
-@app.get("/events/live", dependencies=[Depends(require_roles('Hospital Administrator', 'Operations Manager'))], tags=["Live Patient Flow"])
+@app.get(
+    "/events/live",
+    dependencies=[
+        Depends(
+            require_roles(
+                "Hospital Administrator",
+                "Operations Manager"
+            )
+        )
+    ],
+    tags=["Live Patient Flow"]
+)
 def get_live_events(
     event_type: Literal[
         "All",
@@ -923,6 +1059,19 @@ def get_live_events(
 
             data = json.load(file)
 
+        exported_at = datetime.fromisoformat(
+            data["exported_at"]
+        )
+
+        data_age_seconds = max(
+            0,
+            (
+                datetime.now(timezone.utc) - exported_at
+            ).total_seconds()
+        )
+
+        stream_connected = data_age_seconds <= 90
+
         events = data["events"]
 
         if event_type != "All":
@@ -940,8 +1089,32 @@ def get_live_events(
 
         return {
             "status": "success",
-            "data_mode": "streaming_snapshot",
+            "data_mode": (
+                "live" if stream_connected
+                else "stale_snapshot"
+            ),
+            "live_stream_connected": stream_connected,
+            "data_age_seconds": round(
+                data_age_seconds, 2
+            ),
             "summary": data["summary"],
+            "operational": {
+                "status": data.get("operational", {}).get(
+                    "status", "waiting"
+                ),
+                "bed_summary": data.get("operational", {}).get(
+                    "bed_summary"
+                ),
+                "emergency_summary": data.get("operational", {}).get(
+                    "emergency_summary"
+                ),
+                "updated_at": data.get("operational", {}).get(
+                    "updated_at"
+                ),
+                "latest_event_at": data.get("operational", {}).get(
+                    "latest_event_at"
+                )
+            },
             "filters": {
                 "event_type": event_type,
                 "limit": limit
@@ -968,7 +1141,6 @@ def get_live_events(
             status_code=503,
             detail="Streaming events temporarily unavailable"
         )
-
 @app.get("/risk", dependencies=[Depends(require_roles('Hospital Administrator', 'Operations Manager', 'Data Analyst'))], tags=["Risk Analytics"])
 def get_risk():
 

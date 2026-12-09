@@ -39,13 +39,14 @@ COPY --chown=appuser:appuser deployment/fixtures/ml /app/data/gold/ml
 
 COPY --from=frontend-build --chown=appuser:appuser /build/dist /app/frontend/dist
 
-RUN groupadd -g 1000 rendersecrets && usermod -aG rendersecrets appuser
 
-RUN groupadd -g 1000 rendersecrets && usermod -aG rendersecrets appuser
+
+RUN (getent group 1000 >/dev/null || groupadd -g 1000 rendersecrets) && usermod -aG 1000 appuser
 
 USER appuser
 
 EXPOSE 10000
 
 CMD ["sh", "-c", "python -m deployment.bootstrap && exec python -m uvicorn deployment.render_app:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
+
 

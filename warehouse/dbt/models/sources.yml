@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: gold_base
+    database: medipulse-360
+    schema: gold
+    tables:
+      - name: dim_date
+      - name: dim_department
+      - name: dim_doctor
+      - name: dim_medicine
+      - name: dim_patient
+      - name: dim_shift
+      - name: dim_ward
+      - name: fact_bed_occupancy
+      - name: fact_lab
+      - name: fact_pharmacy
+      - name: fact_visit
+  - name: silver
+    database: medipulse-360
+    schema: silver
+    tables:
+      - name: appointments
+      - name: beds
+      - name: staff

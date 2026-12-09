@@ -1,0 +1,73 @@
+WITH latest_stock AS (
+
+    SELECT
+
+        medicine_id,
+
+        stock_level,
+
+        reorder_level,
+
+        issued_at,
+
+        ROW_NUMBER() OVER (
+
+            PARTITION BY medicine_id
+
+            ORDER BY issued_at DESC,
+
+                     prescription_id DESC
+
+        ) AS rn
+
+
+
+    FROM {{ ref('fact_pharmacy') }}
+
+)
+
+
+
+SELECT
+
+    m.medicine_id,
+
+    m.medicine_name,
+
+    s.stock_level AS current_stock,
+
+    m.reorder_level,
+
+    s.issued_at AS last_stock_update,
+
+
+
+    CASE
+
+        WHEN s.stock_level IS NULL THEN 'Unknown'
+
+        WHEN s.stock_level = 0 THEN 'Stockout'
+
+        WHEN s.stock_level <= m.reorder_level
+
+            THEN 'High Risk'
+
+        WHEN s.stock_level <= m.reorder_level * 1.5
+
+            THEN 'Medium Risk'
+
+        ELSE 'Low Risk'
+
+    END AS stockout_risk
+
+
+
+FROM {{ ref('dim_medicine') }} m
+
+
+
+LEFT JOIN latest_stock s
+
+    ON m.medicine_id = s.medicine_id
+
+    AND s.rn = 1

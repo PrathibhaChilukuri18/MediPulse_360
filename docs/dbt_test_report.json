@@ -1,0 +1,183 @@
+{
+    "module": "MediPulse 360 dbt",
+    "generated_at": "2026-12-09T05:59:37.047990Z",
+    "total_tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "checks": [
+        {
+            "test": "test.medipulse_360.not_null_dim_department_department_id.00afe97aab",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.58
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_date_date_id.3077875806",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.58
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_doctor_doctor_id.608c9150a5",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.81
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_medicine_medicine_id.49d4d81c90",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.81
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_patient_patient_id.57b243776d",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.64
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_shift_shift_id.ce07a62bc5",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.76
+        },
+        {
+            "test": "test.medipulse_360.not_null_dim_ward_ward_id.15b06a55c2",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.37
+        },
+        {
+            "test": "test.medipulse_360.not_null_fact_bed_occupancy_department_id.eeb7595345",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.28
+        },
+        {
+            "test": "test.medipulse_360.not_null_fact_pharmacy_prescription_id.8e15c31736",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.68
+        },
+        {
+            "test": "test.medipulse_360.not_null_fact_lab_lab_id.50ed9a3032",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.86
+        },
+        {
+            "test": "test.medipulse_360.not_null_fact_visit_visit_id.cb04257c71",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.55
+        },
+        {
+            "test": "test.medipulse_360.relationships_dim_doctor_department_id__department_id__ref_dim_department_.98e1074a64",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.42
+        },
+        {
+            "test": "test.medipulse_360.relationships_dim_ward_department_id__department_id__ref_dim_department_.f04f43e282",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.32
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_bed_occupancy_department_id__department_id__ref_dim_department_.eb1e85f269",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.63
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_lab_visit_id__visit_id__ref_fact_visit_.76f8b12c63",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.39
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_pharmacy_medicine_id__medicine_id__ref_dim_medicine_.ac9cea957a",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.4
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_pharmacy_visit_id__visit_id__ref_fact_visit_.893b6ddde7",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.56
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_visit_department_id__department_id__ref_dim_department_.8a1dcdc8c5",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.49
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_date_date_id.7286dcb90d",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.29
+        },
+        {
+            "test": "test.medipulse_360.relationships_fact_visit_patient_id__patient_id__ref_dim_patient_.22b173d5a5",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.78
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_department_department_id.b30c62b76b",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.23
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_doctor_doctor_id.209e4831bb",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.0
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_medicine_medicine_id.632380119d",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.22
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_patient_patient_id.a04074ae61",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.24
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_shift_shift_id.c772e40a2e",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.23
+        },
+        {
+            "test": "test.medipulse_360.unique_dim_ward_ward_id.f9c4f0e1d0",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.39
+        },
+        {
+            "test": "test.medipulse_360.unique_fact_lab_lab_id.c9e88aaf6c",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.29
+        },
+        {
+            "test": "test.medipulse_360.unique_fact_pharmacy_prescription_id.c2e7d86579",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.37
+        },
+        {
+            "test": "test.medipulse_360.unique_fact_visit_visit_id.51a0bdec45",
+            "status": "pass",
+            "failures": 0,
+            "execution_seconds": 2.16
+        }
+    ]
+}

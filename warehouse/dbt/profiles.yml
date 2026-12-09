@@ -1,0 +1,13 @@
+medipulse_360:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: medipulse-360
+      dataset: dbt_gold
+      location: US
+      threads: 2
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 2

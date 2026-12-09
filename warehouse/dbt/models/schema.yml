@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_department
+    columns:
+      - name: department_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_doctor
+    columns:
+      - name: department_id
+        data_tests:
+          - relationships:
+              to: ref('dim_department')
+              field: department_id
+      - name: doctor_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_medicine
+    columns:
+      - name: medicine_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_patient
+    columns:
+      - name: patient_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_shift
+    columns:
+      - name: shift_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_ward
+    columns:
+      - name: department_id
+        data_tests:
+          - relationships:
+              to: ref('dim_department')
+              field: department_id
+      - name: ward_id
+        data_tests:
+          - not_null
+          - unique
+  - name: fact_bed_occupancy
+    columns:
+      - name: department_id
+        data_tests:
+          - relationships:
+              to: ref('dim_department')
+              field: department_id
+          - not_null
+  - name: fact_lab
+    columns:
+      - name: lab_id
+        data_tests:
+          - not_null
+          - unique
+      - name: visit_id
+        data_tests:
+          - relationships:
+              to: ref('fact_visit')
+              field: visit_id
+  - name: fact_pharmacy
+    columns:
+      - name: medicine_id
+        data_tests:
+          - relationships:
+              to: ref('dim_medicine')
+              field: medicine_id
+      - name: prescription_id
+        data_tests:
+          - not_null
+          - unique
+      - name: visit_id
+        data_tests:
+          - relationships:
+              to: ref('fact_visit')
+              field: visit_id
+  - name: fact_visit
+    columns:
+      - name: department_id
+        data_tests:
+          - relationships:
+              to: ref('dim_department')
+              field: department_id
+      - name: patient_id
+        data_tests:
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id
+      - name: visit_id
+        data_tests:
+          - not_null
+          - unique

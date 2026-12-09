@@ -1,0 +1,50 @@
+name: medipulse-app
+
+services:
+
+  backend:
+    image: medipulse-backend:1.0
+    container_name: medipulse-app-backend
+
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/adc.json
+      GOOGLE_CLOUD_PROJECT: medipulse-360
+
+    volumes:
+      - ./data:/app/data
+      - ./docs:/app/docs:ro
+      - backend_logs:/app/logs
+      - "${GOOGLE_ADC_PATH}:/secrets/adc.json:ro"
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 30s
+
+    restart: unless-stopped
+
+  frontend:
+    image: medipulse-frontend:1.0
+    container_name: medipulse-app-frontend
+
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8081:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  backend_logs:

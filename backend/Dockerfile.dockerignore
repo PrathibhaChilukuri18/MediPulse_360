@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/**
+!automation/
+!automation/**
+**/__pycache__/
+**/*.pyc
+**/*.bak
+**/.env
+**/.env.*
+**/*.key
+**/*.db
+**/*credentials*

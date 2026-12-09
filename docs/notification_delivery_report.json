@@ -1,0 +1,19 @@
+{
+    "verified_at": "2026-12-09T07:11:47.808473+00:00",
+    "total_notifications_sent": 5,
+    "distinct_automated_actions": 2,
+    "email_receipt_confirmed": true,
+    "continuous_notifications_enabled": false,
+    "actions": [
+        {
+            "alert_type": "Critical medicine stock risk",
+            "channel": "email",
+            "notifications_sent": 1
+        },
+        {
+            "alert_type": "Laboratory SLA breached",
+            "channel": "email",
+            "notifications_sent": 4
+        }
+    ]
+}

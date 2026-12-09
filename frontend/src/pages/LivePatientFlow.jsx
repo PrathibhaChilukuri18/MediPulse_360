@@ -252,7 +252,7 @@ export default function LivePatientFlow() {
 >
   {data.live_stream_connected && !error
     ? "Live updates active"
-    : "Streaming data unavailable or stale"}
+    : "Saved event snapshot (not live)"}
 </span>
 
           </section>

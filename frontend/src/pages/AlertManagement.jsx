@@ -379,12 +379,11 @@ export default function AlertManagement({ user }) {
             <div className="alert-banner-content">
 
               <h2>
-                Automated Alert Intelligence
+                {import.meta.env.VITE_ALERT_SNAPSHOT === "true" ? "Saved Alert Snapshot" : "Automated Alert Intelligence"}
               </h2>
 
               <p>
-                Rule-based hospital monitoring
-                and alert lifecycle management
+                {import.meta.env.VITE_ALERT_SNAPSHOT === "true" ? "Saved synthetic alerts for demonstration. Automatic notifications are disabled." : "Rule-based hospital monitoring and alert lifecycle management"}
               </p>
 
             </div>
@@ -884,12 +883,11 @@ export default function AlertManagement({ user }) {
                   <div>
 
                     <h2 className="card-title">
-                      Notification Delivery History
+                      {import.meta.env.VITE_ALERT_SNAPSHOT === "true" ? "Historical Notification Delivery" : "Notification Delivery History"}
                     </h2>
 
                     <p className="card-subtitle">
-                      Recorded email and webhook
-                      delivery attempts
+                      {import.meta.env.VITE_ALERT_SNAPSHOT === "true" ? "Previously recorded delivery results. Recipient details hidden." : "Recorded email and webhook delivery attempts"}
                     </p>
 
                   </div>

@@ -1045,7 +1045,17 @@ def get_live_events(
 
     try:
 
-        if not LIVE_EVENTS_FILE.exists():
+        import os
+
+        snapshot_path = os.getenv("MEDIPULSE_EVENT_SNAPSHOT")
+
+        event_file = (
+            Path(snapshot_path)
+            if snapshot_path
+            else LIVE_EVENTS_FILE
+        )
+
+        if not event_file.exists():
 
             raise HTTPException(
                 status_code=503,
@@ -1053,7 +1063,7 @@ def get_live_events(
             )
 
         with open(
-            LIVE_EVENTS_FILE,
+            event_file,
             encoding="utf-8"
         ) as file:
 
@@ -1070,7 +1080,7 @@ def get_live_events(
             ).total_seconds()
         )
 
-        stream_connected = data_age_seconds <= 90
+        stream_connected = not snapshot_path and data_age_seconds <= 90
 
         events = data["events"]
 

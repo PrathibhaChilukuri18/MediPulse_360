@@ -2,6 +2,59 @@ import os
 from datetime import datetime, timezone
 
 
+
+def load_alert_snapshot():
+    import json
+    from pathlib import Path
+    from automation.alert_database import get_connection
+
+    snapshot_path = os.getenv("MEDIPULSE_ALERT_SNAPSHOT")
+
+    if not snapshot_path:
+        return
+
+    data = json.loads(
+        Path(snapshot_path).read_text(encoding="utf-8")
+    )
+
+    alert_columns = (
+        "alert_id", "rule_name", "entity_id", "entity_name",
+        "severity", "title", "message", "observed_value",
+        "threshold_value", "recipient_role", "source",
+        "status", "is_test", "created_at", "updated_at",
+        "acknowledged_at", "acknowledged_by", "resolved_at"
+    )
+
+    notification_columns = (
+        "notification_id", "alert_id", "channel", "recipient",
+        "delivery_status", "attempt_count", "created_at",
+        "sent_at", "error_message"
+    )
+
+    connection = get_connection()
+
+    try:
+        with connection:
+            for table, columns, records in (
+                ("alerts", alert_columns, data["alerts"]),
+                ("notifications", notification_columns, data["notifications"])
+            ):
+                placeholders = ", ".join("?" for _ in columns)
+
+                connection.executemany(
+                    f"INSERT INTO {table} ({', '.join(columns)}) "
+                    f"VALUES ({placeholders}) "
+                    f"ON CONFLICT({columns[0]}) DO NOTHING",
+                    [tuple(record[column] for column in columns)
+                     for record in records]
+                )
+
+        print("SAVED ALERT SNAPSHOT LOADED")
+
+    finally:
+        connection.close()
+
+
 def initialize_cloud():
 
     jwt_secret = os.getenv("MEDIPULSE_JWT_SECRET", "")
@@ -83,6 +136,7 @@ def initialize_cloud():
         connection.close()
 
     initialize_database()
+    load_alert_snapshot()
 
     print("MEDIPULSE 360 CLOUD INITIALIZATION COMPLETED")
 

@@ -1,0 +1,2 @@
+forecast_date,department_id,department_name,spike_probability_percentage,waiting_spike_threshold_minutes,risk_level,generated_at
+2026-12-07,D001,Emergency,30.87,60,Low,2026-12-09T06:52:08.769254+00:00

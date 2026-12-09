@@ -1,0 +1,72 @@
+name: MediPulse 360 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  backend-validation:
+    name: Python Backend Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate Python source files
+        run: |
+          python -m compileall -q backend
+          python -m compileall -q ingestion
+          python -m compileall -q automation
+          python -m compileall -q ml_models
+          python -m compileall -q orchestration/dags
+          python -m compileall -q pyspark
+          python -m compileall -q kafka
+          python -m compileall -q tests
+
+      - name: Build backend Docker image
+        run: |
+          docker build -f backend/Dockerfile -t medipulse-backend:ci .
+
+      - name: Verify backend dependencies
+        run: |
+          docker run --rm --entrypoint python medipulse-backend:ci -m pip check
+
+  frontend-validation:
+    name: React Frontend Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build React application
+        working-directory: frontend
+        run: npm run build
+
+      - name: Build frontend Docker image
+        run: |
+          docker build --build-arg VITE_API_URL=/api -t medipulse-frontend:ci ./frontend

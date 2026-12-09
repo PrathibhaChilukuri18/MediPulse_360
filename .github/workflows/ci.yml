@@ -70,3 +70,50 @@ jobs:
       - name: Build frontend Docker image
         run: |
           docker build --build-arg VITE_API_URL=/api -t medipulse-frontend:ci ./frontend
+  cloud-validation:
+    name: Cloud Deployment Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build cloud Docker image
+        run: |
+          docker build -f deployment/Dockerfile -t medipulse-render:ci .
+
+      - name: Verify cloud dependencies
+        run: |
+          docker run --rm --entrypoint python medipulse-render:ci -m pip check
+
+      - name: Test cloud application startup
+        run: |
+          JWT_SECRET=$(python3 -c "import secrets; print(secrets.token_urlsafe(64))")
+          ADMIN_PASSWORD=$(python3 -c "import secrets; print(secrets.token_urlsafe(24))")
+
+          docker run -d \
+            --name medipulse-cloud-ci \
+            -p 127.0.0.1:10000:10000 \
+            -e MEDIPULSE_JWT_SECRET="$JWT_SECRET" \
+            -e MEDIPULSE_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
+            medipulse-render:ci
+
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:10000/healthz; then
+              curl -fsS http://127.0.0.1:10000/ > /dev/null
+              echo "Cloud application validation passed"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          exit 1
+
+      - name: Show application logs
+        if: failure()
+        run: docker logs medipulse-cloud-ci || true
+
+      - name: Clean up test container
+        if: always()
+        run: docker rm -f medipulse-cloud-ci || true
+
